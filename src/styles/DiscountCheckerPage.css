@@ -1,0 +1,19 @@
+.discount-checker-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  min-height: 100%;
+}
+
+@media (max-width: 768px) {
+  .discount-checker-page {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .discount-checker-page {
+    padding: 15px;
+  }
+}

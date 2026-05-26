@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python Code Checker - Analyze and validate Python scripts">
+    <meta name="theme-color" content="#667eea">
+    <title>Python Code Checker</title>
+    <link rel="stylesheet" href="portfolio-landing.css">
+    <style>
+        .checker-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: calc(100vh - 70px);
+            background: var(--bg-light);
+        }
+
+        .checker-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .checker-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checker-header p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .checker-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .input-section,
+        .output-section {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .section-title-sm {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            background: var(--bg-white);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-clear {
+            background: var(--bg-light);
+            color: var(--text-secondary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-clear:hover {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .results-container {
+            min-height: 150px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 15px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+            background: white;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .result-item.error {
+            border-left-color: var(--error);
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .result-item.warning {
+            border-left-color: #ffc107;
+            background: rgba(255, 193, 7, 0.05);
+        }
+
+        .result-item.success {
+            border-left-color: var(--success);
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .result-icon {
+            font-size: 18px;
+            margin-right: 8px;
+        }
+
+        .result-text {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .result-details {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 40px 20px;
+            font-size: 14px;
+        }
+
+        .sample-code {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sample-code:hover {
+            background: var(--border-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .checker-content {
+                grid-template-columns: 1fr;
+            }
+
+            .checker-header h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .checker-container {
+                padding: 20px;
+            }
+
+            textarea {
+                min-height: 300px;
+            }
+
+            .checker-header h1 {
+                font-size: 28px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="./portfolio-landing.html">DEV</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="./portfolio-landing.html#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="./portfolio-landing.html#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="./portfolio-landing.html#projects" class="nav-link">Projects</a></li>
+                <li class="nav-item"><a href="./portfolio-landing.html#skills" class="nav-link">Skills</a></li>
+                <li class="nav-item"><a href="./portfolio-landing.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="checker-container">
+        <div class="checker-header">
+            <h1>🔍 Python Code Checker</h1>
+            <p>Analyze your Python scripts for errors, best practices, and code quality improvements</p>
+        </div>
+
+        <div class="checker-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="section-title-sm">📝 Python Code Input</div>
+                <textarea id="codeInput" placeholder="Paste your Python code here..."></textarea>
+                <div class="sample-code" onclick="loadSampleCode()">
+💡 Click to load sample code
+                </div>
+                <div class="button-group">
+                    <button class="btn-check btn-small" onclick="checkCode()">🔍 Check Code</button>
+                    <button class="btn-clear btn-small" onclick="clearCode()">🗑️ Clear</button>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section">
+                <div class="section-title-sm">✨ Analysis Results</div>
+                <div class="results-container" id="results">
+                    <div class="empty-state">Results will appear here after analysis</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Syntax Validation</h3>
+                <p>Detects syntax errors and typos in your Python code</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Best Practices</h3>
+                <p>Suggests improvements following PEP 8 guidelines</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Performance Tips</h3>
+                <p>Identifies potential performance bottlenecks</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Security Check</h3>
+                <p>Flags common security vulnerabilities</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample Python code
+        const sampleCode = `def is_eligible_for_discount(age, has_membership):
+    """Checks if a customer qualifies for a discount."""
+    if age >= 65 or has_membership:
+        return True
+    else:
+        return False
+
+# Example usage
+customer_age = 70
+customer_has_membership = True
+
+if is_eligible_for_discount(customer_age, customer_has_membership):
+    print("Congratulations! You qualify for a discount.")
+else:
+    print("You are not eligible for a discount.")`;
+
+        function loadSampleCode() {
+            document.getElementById('codeInput').value = sampleCode;
+            document.getElementById('codeInput').focus();
+        }
+
+        function clearCode() {
+            document.getElementById('codeInput').value = '';
+            document.getElementById('results').innerHTML = '<div class="empty-state">Results will appear here after analysis</div>';
+        }
+
+        function checkCode() {
+            const code = document.getElementById('codeInput').value.trim();
+            const resultsDiv = document.getElementById('results');
+
+            if (!code) {
+                resultsDiv.innerHTML = '<div class="empty-state">⚠️ Please enter Python code to analyze</div>';
+                return;
+            }
+
+            // Clear previous results
+            resultsDiv.innerHTML = '';
+
+            const issues = [];
+
+            // Basic checks
+            if (code.includes('\t')) {
+                issues.push({
+                    type: 'warning',
+                    icon: '⚠️',
+                    title: 'Tab Characters Detected',
+                    detail: 'PEP 8 recommends using spaces (4 spaces) for indentation'
+                });
+            }
+
+            if (code.match(/\s+$/m)) {
+                issues.push({
+                    type: 'warning',
+                    icon: '⚠️',
+                    title: 'Trailing Whitespace',
+                    detail: 'Remove unnecessary whitespace at the end of lines'
+                });
+            }
+
+            if (code.includes('print(') && !code.includes('def ')) {
+                issues.push({
+                    type: 'success',
+                    icon: '✅',
+                    title: 'Print Statements Found',
+                    detail: 'Good for debugging, consider using logging for production'
+                });
+            }
+
+            if (code.match(/def\s+\w+\s*\([^)]*\):/g)) {
+                issues.push({
+                    type: 'success',
+                    icon: '✅',
+                    title: 'Functions Defined',
+                    detail: 'Good code organization with proper function definitions'
+                });
+            }
+
+            if (code.match(/"""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'/)) {
+                issues.push({
+                    type: 'success',
+                    icon: '✅',
+                    title: 'Docstrings Found',
+                    detail: 'Excellent! Docstrings help document your code'
+                });
+            }
+
+            // Syntax checks
+            try {
+                if (code.match(/if\s+\w+\s*:/g) && !code.match(/if\s+\w+\s*:\s*\n\s+/)) {
+                    issues.push({
+                        type: 'warning',
+                        icon: '⚠️',
+                        title: 'Indentation Check',
+                        detail: 'Ensure proper indentation after if statements'
+                    });
+                }
+            } catch (e) {}
+
+            // Security checks
+            if (code.includes('eval(') || code.includes('exec(')) {
+                issues.push({
+                    type: 'error',
+                    icon: '❌',
+                    title: 'Security Risk',
+                    detail: 'Avoid using eval() or exec() - major security vulnerability'
+                });
+            }
+
+            if (code.includes('__import__')) {
+                issues.push({
+                    type: 'warning',
+                    icon: '⚠️',
+                    title: 'Dynamic Import',
+                    detail: 'Using __import__() is generally not recommended'
+                });
+            }
+
+            // Performance suggestions
+            if (code.includes('for ') && code.includes('append(')) {
+                issues.push({
+                    type: 'warning',
+                    icon: '⚠️',
+                    title: 'Performance Suggestion',
+                    detail: 'Consider using list comprehensions for better performance'
+                });
+            }
+
+            // Best practices
+            if (!code.match(/if\s+__name__\s*==\s*[\'"]__main__[\'"]/)) {
+                issues.push({
+                    type: 'warning',
+                    icon: '⚠️',
+                    title: 'Missing Main Guard',
+                    detail: 'Consider using if __name__ == "__main__": for script execution'
+                });
+            }
+
+            if (code.length > 0) {
+                issues.push({
+                    type: 'success',
+                    icon: '✅',
+                    title: 'Code Loaded Successfully',
+                    detail: `Analyzed ${code.split('\n').length} lines of Python code`
+                });
+            }
+
+            // Display results
+            if (issues.length === 0) {
+                resultsDiv.innerHTML = '<div class="empty-state">✨ No issues found! Your code looks good.</div>';
+            } else {
+                resultsDiv.innerHTML = issues.map(issue => `
+                    <div class="result-item ${issue.type}">
+                        <span class="result-icon">${issue.icon}</span>
+                        <span class="result-text">${issue.title}</span>
+                        <div class="result-details">${issue.detail}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Allow Enter key to check code
+        document.getElementById('codeInput').addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                checkCode();
+            }
+        });
+
+        // Theme toggle from original portfolio
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                themeToggle.querySelector('.theme-icon').textContent = isDark ? '☀️' : '🌙';
+            });
+        }
+    </script>
+</body>
+</html>

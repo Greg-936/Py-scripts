@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount Eligibility Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 class="title">Discount Eligibility Checker</h1>
+            
+            <form id="eligibilityForm" class="form">
+                <div class="form-group">
+                    <label for="ageInput">Age</label>
+                    <input 
+                        type="number" 
+                        id="ageInput" 
+                        placeholder="Enter your age" 
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input 
+                        type="checkbox" 
+                        id="membershipCheckbox"
+                    >
+                    <label for="membershipCheckbox" class="checkbox-label">I have a membership</label>
+                </div>
+
+                <button type="button" id="checkButton" class="btn-check">Check Eligibility</button>
+            </form>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+            <div id="resultMessage" class="result-message hidden"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
